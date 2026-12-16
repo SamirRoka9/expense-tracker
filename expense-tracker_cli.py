@@ -9,16 +9,16 @@ for i in range(n):
 
     expense_subject = input("what was it spent on: ")
     expense_value = float(input("How much was spent: "))
-    expense_list.append({expense_subject:expense_value})
+    expense_category = input("Category: ")
+    expense_list.append({"name":expense_subject, "amount":expense_value, "category":expense_category})
 # print(expense)
 
 #total declaration/initialization
 total=0
 #display expenses
-for i in expense_list:
-    for key,value in i.items():
-        print(key,value)
-        total+=value
+for expense in expense_list:
+    print(expense["name"], expense["amount"], expense["category"])
+    total += expense["amount"]
 
 #printing total
 print("Total expense = ", total)
