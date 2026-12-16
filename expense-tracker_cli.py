@@ -6,16 +6,22 @@ n = int(input("Enter number of distinct expenses you want to add:"))
 
 #adding basic: list
 if os.path.exists("expense_tracker_file.json"):
-    with open("expense_tracker_file.json", "r") as expense_tracker_file:
-        expense_list = json.load(expense_tracker_file)
-    # print(expense_list)
+    try:
+        with open("expense_tracker_file.json", "r") as expense_tracker_file:
+            expense_list = json.load(expense_tracker_file)
+        # print(expense_list)
+    except(json.JSONDecodeError, FileNotFoundError):
+        expnese_list=[]
 else:
     expense_list=[]
 
 for i in range(n):
-    if os.path.exists("expense_tracker_file.json"):
-        with open("expense_tracker_file.json", "r") as expense_tracker_file:
-            expense_list = json.load(expense_tracker_file)
+    try:
+        if os.path.exists("expense_tracker_file.json"):
+            with open("expense_tracker_file.json", "r") as expense_tracker_file:
+                expense_list = json.load(expense_tracker_file)
+    except (json.JSONDecodeError,FileNotFoundError):
+        expense_list=[]
 
     print("Enter for ",i+1)
     expense_subject = input("what was it spent on: ")
