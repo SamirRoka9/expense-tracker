@@ -13,12 +13,19 @@ else:
     expense_list=[]
 
 for i in range(n):
-    print("Enter for ",i+1)
+    if os.path.exists("expense_tracker_file.json"):
+        with open("expense_tracker_file.json", "r") as expense_tracker_file:
+            expense_list = json.load(expense_tracker_file)
 
+    print("Enter for ",i+1)
     expense_subject = input("what was it spent on: ")
     expense_value = float(input("How much was spent: "))
     expense_category = input("Category: ")
     expense_list.append({"name":expense_subject, "amount":expense_value, "category":expense_category})
+    
+    with open("expense_tracker_file.json", "w") as expense_tracker_file:
+        json.dump(expense_list, expense_tracker_file)
+    
 # print(expense)
 
 #total declaration/initialization
@@ -30,6 +37,3 @@ for expense in expense_list:
 
 #printing total
 print("Total expense = ", total)
-
-with open("expense_tracker_file.json", "w") as expense_tracker_file:
-    json.dump(expense_list, expense_tracker_file)
