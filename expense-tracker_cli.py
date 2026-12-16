@@ -1,8 +1,16 @@
+import json
+import os
+
 #to input multiple expense in one go
 n = int(input("Enter number of distinct expenses you want to add:"))
 
 #adding basic: list
-expense_list = []
+if os.path.exists("expense_tracker_file.json"):
+    with open("expense_tracker_file.json", "r") as expense_tracker_file:
+        expense_list = json.load(expense_tracker_file)
+    # print(expense_list)
+else:
+    expense_list=[]
 
 for i in range(n):
     print("Enter for ",i+1)
@@ -22,3 +30,6 @@ for expense in expense_list:
 
 #printing total
 print("Total expense = ", total)
+
+with open("expense_tracker_file.json", "w") as expense_tracker_file:
+    json.dump(expense_list, expense_tracker_file)
