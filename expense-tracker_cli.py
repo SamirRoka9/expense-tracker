@@ -12,8 +12,13 @@ for i in range(n):
     expense_list.append({expense_subject:expense_value})
 # print(expense)
 
-
+#total declaration/initialization
+total=0
 #display expenses
 for i in expense_list:
     for key,value in i.items():
         print(key,value)
+        total+=value
+
+#printing total
+print("Total expense = ", total)
