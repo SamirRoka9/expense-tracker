@@ -6,3 +6,5 @@ How to run it:
     - if using vs code, install necessary extenstions
     - run the program
 
+Menu:
+    ![alt text](menu.png)
